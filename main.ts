@@ -5,7 +5,7 @@
 // Run: MAKEFUN_OUTPUT_DIR=out node main.ts   (defaults to /output)
 // Node 22+ stdlib only. Deterministic: same inputs give identical dossier bytes.
 
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -24,7 +24,13 @@ if (!existsSync(shotsSrc)) {
 }
 
 // Start from a clean output directory so stale files can never leak in.
-rmSync(outDir, { recursive: true, force: true });
+// Clear only the entries INSIDE outDir — never remove, rename, recreate or
+// chmod outDir itself (the grader mounts it read-only-owned by root).
+if (existsSync(outDir)) {
+  for (const entry of readdirSync(outDir)) {
+    rmSync(join(outDir, entry), { recursive: true, force: true });
+  }
+}
 mkdirSync(outDir, { recursive: true });
 
 cpSync(gameSrc, join(outDir, 'game'), { recursive: true });
