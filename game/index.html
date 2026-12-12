@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashfall Pact — Roguelike Deckbuilder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <span id="hud-hp" class="hud-chip" title="Health">HP <b id="hud-hp-num">70/70</b></span>
+      <span id="hud-gold" class="hud-chip" title="Gold">Gold <b id="hud-gold-num">0</b></span>
+      <span id="hud-floor" class="hud-chip" title="Act and room">Act <b id="hud-floor-num">1</b> · Room <b id="hud-room-num">1</b></span>
+    </div>
+    <div class="hud-right">
+      <button id="btn-deck" class="hud-btn" title="View deck (D)">Deck <span id="hud-deck-count">10</span></button>
+      <button id="btn-mute" class="hud-btn" title="Mute (M)">Sound: On</button>
+      <button id="btn-pause" class="hud-btn" title="Pause (Esc)">Pause</button>
+    </div>
+  </div>
+  <div id="screen"></div>
+  <div id="overlay" class="hidden"></div>
+  <div id="toast"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
